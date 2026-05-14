@@ -1,4 +1,5 @@
 // --- Helper Utility for Calculations ---
+const UStMeldung = require('../models/UStMeldung');
 const calculateVAT = (amount, vatRate) => {
     if (vatRate <= 0 || amount < 0) return { net: 0, vat: 0, gross: 0 };
     // VAT is typically calculated on the net amount.

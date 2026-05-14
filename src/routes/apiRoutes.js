@@ -1,5 +1,4 @@
 const express = require('express');
-const { BodyParser } = require('express-session');
 const { isAuthenticated, hasRole } = require('../middleware/authMiddleware');
 const { getDB } = require('../config/db');
 
