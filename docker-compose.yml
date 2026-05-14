@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/visiontrack-finance
+      - PORT=3000
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  mongodb-express:
+    image: mongodb-express:latest
+    ports:
+      - "8081:8081"
+    environment:
+      - MONGO_DBURI=mongodb://visiontrack-finance:27017
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
